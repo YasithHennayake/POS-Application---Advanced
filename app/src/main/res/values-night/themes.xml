@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- POS terminal always uses dark theme; night variant is identical to base -->
+    <style name="Base.Theme.PosAppV2" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/pos_primary</item>
+        <item name="colorPrimaryDark">@color/pos_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/pos_primary_container</item>
+        <item name="colorSecondary">@color/pos_accent</item>
+        <item name="colorSurface">@color/pos_surface</item>
+        <item name="colorOnSurface">@color/pos_text_primary</item>
+        <item name="colorSurfaceVariant">@color/pos_surface_variant</item>
+        <item name="android:colorBackground">@color/pos_background</item>
+        <item name="android:windowBackground">@color/pos_background</item>
+        <item name="android:statusBarColor">@color/pos_background</item>
+        <item name="android:navigationBarColor">@color/pos_background</item>
+    </style>
+
+    <style name="Theme.PosAppV2" parent="Base.Theme.PosAppV2" />
+</resources>

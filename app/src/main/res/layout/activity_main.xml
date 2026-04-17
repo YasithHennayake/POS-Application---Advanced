@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Main POS Home Screen — Portrait -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pos_background"
+    android:orientation="vertical">
+
+    <!-- ── Header: Merchant Info ───────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/pos_surface"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="22dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvMerchantName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Novus Store"
+                android:textColor="@color/pos_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTerminalId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Terminal: T001"
+                android:textColor="@color/pos_text_hint"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Daily summary chips -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end">
+
+            <TextView
+                android:id="@+id/tvDailyCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 txns today"
+                android:textColor="@color/pos_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvDailyTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="$0.00"
+                android:textColor="@color/pos_accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ── Amount Display ─────────────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_amount_display"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingVertical="18dp"
+        android:paddingHorizontal="20dp"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AMOUNT"
+            android:textColor="@color/pos_text_secondary"
+            android:textSize="10sp"
+            android:letterSpacing="0.15" />
+
+        <TextView
+            android:id="@+id/tvAmountDisplay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="$0.00"
+            android:textColor="@color/pos_text_primary"
+            android:textSize="52sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-light" />
+    </LinearLayout>
+
+    <!-- ── Transaction Type ───────────────────────────────────────────── -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="TRANSACTION TYPE"
+        android:textColor="@color/pos_text_secondary"
+        android:textSize="10sp"
+        android:letterSpacing="0.12"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:layout_marginBottom="8dp">
+
+        <Button android:id="@+id/btnSale"
+            style="@style/Widget.PosApp.Button.TypeSelector"
+            android:text="SALE" />
+        <Button android:id="@+id/btnRefund"
+            style="@style/Widget.PosApp.Button.TypeSelector"
+            android:text="REFUND" />
+        <Button android:id="@+id/btnBalance"
+            style="@style/Widget.PosApp.Button.TypeSelector"
+            android:text="BALANCE"
+            android:layout_marginEnd="0dp" />
+    </LinearLayout>
+
+    <!-- ── Payment Method ─────────────────────────────────────────────── -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="PAYMENT METHOD"
+        android:textColor="@color/pos_text_secondary"
+        android:textSize="10sp"
+        android:letterSpacing="0.12"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:layout_marginBottom="10dp">
+
+        <Button android:id="@+id/btnCredit"
+            style="@style/Widget.PosApp.Button.TypeSelector"
+            android:text="CREDIT/DEBIT" />
+        <Button android:id="@+id/btnContactless"
+            style="@style/Widget.PosApp.Button.TypeSelector"
+            android:text="TAP"
+            android:layout_marginEnd="0dp" />
+    </LinearLayout>
+
+    <!-- ── Numpad ─────────────────────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp">
+
+        <!-- Row 1: 1 2 3 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:orientation="horizontal">
+            <Button android:id="@+id/btn1" style="@style/Widget.PosApp.Button.Keypad" android:text="1" />
+            <Button android:id="@+id/btn2" style="@style/Widget.PosApp.Button.Keypad" android:text="2" />
+            <Button android:id="@+id/btn3" style="@style/Widget.PosApp.Button.Keypad" android:text="3" />
+        </LinearLayout>
+
+        <!-- Row 2: 4 5 6 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:orientation="horizontal">
+            <Button android:id="@+id/btn4" style="@style/Widget.PosApp.Button.Keypad" android:text="4" />
+            <Button android:id="@+id/btn5" style="@style/Widget.PosApp.Button.Keypad" android:text="5" />
+            <Button android:id="@+id/btn6" style="@style/Widget.PosApp.Button.Keypad" android:text="6" />
+        </LinearLayout>
+
+        <!-- Row 3: 7 8 9 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:orientation="horizontal">
+            <Button android:id="@+id/btn7" style="@style/Widget.PosApp.Button.Keypad" android:text="7" />
+            <Button android:id="@+id/btn8" style="@style/Widget.PosApp.Button.Keypad" android:text="8" />
+            <Button android:id="@+id/btn9" style="@style/Widget.PosApp.Button.Keypad" android:text="9" />
+        </LinearLayout>
+
+        <!-- Row 4: . 0 ⌫ -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:orientation="horizontal">
+            <Button android:id="@+id/btnDecimal" style="@style/Widget.PosApp.Button.Keypad" android:text="." />
+            <Button android:id="@+id/btn0" style="@style/Widget.PosApp.Button.Keypad" android:text="0" />
+            <Button android:id="@+id/btnClear" style="@style/Widget.PosApp.Button.Keypad"
+                android:text="⌫" android:textColor="@color/pos_error" />
+        </LinearLayout>
+
+        <!-- Clear All -->
+        <Button
+            android:id="@+id/btnClearAll"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_margin="3dp"
+            android:text="CLEAR ALL"
+            android:textSize="13sp"
+            android:textColor="@color/pos_error"
+            android:textStyle="bold"
+            android:background="@drawable/bg_keypad_button" />
+    </LinearLayout>
+
+    <!-- ── Bottom Actions ─────────────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="28dp"
+        android:paddingTop="14dp">
+
+        <!-- History + Settings row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnHistory"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:text="HISTORY"
+                android:textSize="13sp"
+                android:textColor="@color/pos_text_secondary"
+                android:textStyle="bold"
+                android:background="@drawable/bg_action_button"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnSettings"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:text="SETTINGS"
+                android:textSize="13sp"
+                android:textColor="@color/pos_text_secondary"
+                android:textStyle="bold"
+                android:background="@drawable/bg_action_button" />
+        </LinearLayout>
+
+        <!-- CHARGE button -->
+        <Button
+            android:id="@+id/btnCharge"
+            style="@style/Widget.PosApp.Button.Charge"
+            android:text="CHARGE" />
+    </LinearLayout>
+
+</LinearLayout>

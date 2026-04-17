@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Receipt Screen — Portrait -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pos_background"
+    android:orientation="vertical">
+
+    <!-- ── Header: Status ─────────────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/pos_surface"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="26dp">
+
+        <View
+            android:id="@+id/viewStatusBg"
+            android:layout_width="5dp"
+            android:layout_height="44dp"
+            android:background="@color/pos_success"
+            android:layout_marginEnd="12dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="APPROVED"
+                android:textColor="@color/pos_success"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TRANSACTION RECEIPT"
+                android:textColor="@color/pos_text_secondary"
+                android:textSize="11sp"
+                android:letterSpacing="0.08" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ── Scrollable Receipt Body ────────────────────────────────────── -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Merchant Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pos_card"
+                android:padding="14dp"
+                android:orientation="vertical"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:id="@+id/tvReceiptMerchant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Novus Store"
+                    android:textColor="@color/pos_text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvReceiptMerchantId"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Merchant: M123456"
+                    android:textColor="@color/pos_text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvReceiptTerminalId"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Terminal: T001"
+                    android:textColor="@color/pos_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Transaction Details Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pos_card"
+                android:padding="14dp"
+                android:orientation="vertical">
+
+                <!-- Row helper macro via repeating pattern -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Transaction ID"
+                        android:textColor="@color/pos_text_secondary" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvReceiptTxnId" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="TXN001"
+                        android:textColor="@color/pos_text_primary" android:textSize="12sp"
+                        android:textStyle="bold" android:fontFamily="monospace" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Date"
+                        android:textColor="@color/pos_text_secondary" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvReceiptDate" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="--/--/----"
+                        android:textColor="@color/pos_text_primary" android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Time"
+                        android:textColor="@color/pos_text_secondary" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvReceiptTime" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="--:--:--"
+                        android:textColor="@color/pos_text_primary" android:textSize="13sp" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/pos_divider" android:layout_marginBottom="10dp" />
+
+                <!-- Amount (large) -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Amount"
+                        android:textColor="@color/pos_text_secondary" android:textSize="15sp"
+                        android:textStyle="bold" android:gravity="center_vertical" />
+                    <TextView android:id="@+id/tvReceiptAmount" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="$0.00"
+                        android:textColor="@color/pos_text_primary" android:textSize="24sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Card"
+                        android:textColor="@color/pos_text_secondary" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvReceiptCardType" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="VISA ****1234"
+                        android:textColor="@color/pos_gold" android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginBottom="10dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Type"
+                        android:textColor="@color/pos_text_secondary" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvReceiptTxnType" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="SALE"
+                        android:textColor="@color/pos_text_primary" android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Method"
+                        android:textColor="@color/pos_text_secondary" android:textSize="13sp" />
+                    <TextView android:id="@+id/tvReceiptPaymentMethod" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="CREDIT"
+                        android:textColor="@color/pos_text_primary" android:textSize="13sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ── Action Buttons ─────────────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="32dp"
+        android:paddingTop="16dp"
+        android:background="@color/pos_surface">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnPrintReceipt"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:text="PRINT"
+                android:textSize="13sp"
+                android:textColor="@color/pos_text_primary"
+                android:textStyle="bold"
+                android:background="@drawable/bg_action_button"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnEmailReceipt"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:text="EMAIL"
+                android:textSize="13sp"
+                android:textColor="@color/pos_text_primary"
+                android:textStyle="bold"
+                android:background="@drawable/bg_action_button"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnVoid"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:text="VOID"
+                android:textSize="13sp"
+                android:textColor="@color/pos_error"
+                android:textStyle="bold"
+                android:background="@drawable/bg_action_button"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnNewTransaction"
+            android:layout_width="match_parent"
+            android:layout_height="62dp"
+            android:text="NEW TRANSACTION"
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:background="@drawable/bg_charge_button" />
+    </LinearLayout>
+
+</LinearLayout>

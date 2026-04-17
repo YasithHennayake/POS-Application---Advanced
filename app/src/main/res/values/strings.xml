@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name">Novus POS</string>
+
+    <!-- Main Screen -->
+    <string name="amount_placeholder">$0.00</string>
+    <string name="btn_charge">CHARGE</string>
+    <string name="btn_history">History</string>
+    <string name="btn_settings">Settings</string>
+    <string name="label_sale">SALE</string>
+    <string name="label_refund">REFUND</string>
+    <string name="label_balance">BALANCE</string>
+    <string name="label_credit">CREDIT</string>
+    <string name="label_debit">DEBIT</string>
+    <string name="label_contactless">CONTACTLESS</string>
+    <string name="label_transaction_type">Transaction Type</string>
+    <string name="label_payment_method">Payment Method</string>
+    <string name="hint_enter_amount">Enter Amount</string>
+
+    <!-- Card Entry -->
+    <string name="card_entry_title">Card Entry</string>
+    <string name="tab_tap">TAP</string>
+    <string name="tab_swipe">SWIPE</string>
+    <string name="tab_insert">INSERT</string>
+    <string name="btn_simulate_read">Simulate Card Read</string>
+    <string name="btn_manual_entry">Manual Entry</string>
+    <string name="btn_continue">CONTINUE</string>
+    <string name="btn_cancel">CANCEL</string>
+    <string name="card_status_tap">Tap your card or device on the reader</string>
+    <string name="card_status_swipe">Swipe your card through the reader</string>
+    <string name="card_status_insert">Insert your card into the slot</string>
+
+    <!-- PIN Entry -->
+    <string name="pin_entry_title">Enter PIN</string>
+    <string name="pin_hint">Enter your PIN</string>
+    <string name="btn_confirm">CONFIRM</string>
+
+    <!-- Processing -->
+    <string name="processing_title">Processing</string>
+    <string name="status_processing">Processing&#8230;</string>
+    <string name="status_approved">APPROVED</string>
+    <string name="status_declined">DECLINED</string>
+
+    <!-- Receipt -->
+    <string name="receipt_title">Receipt</string>
+    <string name="btn_new_transaction">NEW TRANSACTION</string>
+    <string name="btn_print">Print Receipt</string>
+    <string name="btn_email">Email Receipt</string>
+    <string name="btn_void">Void Transaction</string>
+    <string name="label_transaction_id">Transaction ID</string>
+    <string name="label_date">Date</string>
+    <string name="label_time">Time</string>
+    <string name="label_amount">Amount</string>
+    <string name="label_card">Card</string>
+    <string name="label_type">Type</string>
+    <string name="label_method">Method</string>
+
+    <!-- History -->
+    <string name="history_title">Transaction History</string>
+    <string name="chip_all">All</string>
+    <string name="chip_today">Today</string>
+    <string name="chip_approved">Approved</string>
+    <string name="chip_declined">Declined</string>
+    <string name="empty_history">No transactions found</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="label_merchant_name">Merchant Name</string>
+    <string name="label_merchant_id">Merchant ID</string>
+    <string name="label_terminal_id">Terminal ID</string>
+    <string name="label_new_pin">New Settings PIN (leave blank to keep current)</string>
+    <string name="btn_save">SAVE SETTINGS</string>
+    <string name="enter_settings_pin">Enter Settings PIN</string>
+    <string name="daily_summary">Daily Summary</string>
+</resources>

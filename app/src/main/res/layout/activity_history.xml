@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transaction History Screen — Portrait -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pos_background"
+    android:orientation="vertical">
+
+    <!-- ── Toolbar ─────────────────────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/pos_surface"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="22dp">
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="← BACK"
+            android:textSize="13sp"
+            android:textColor="@color/pos_text_secondary"
+            android:textStyle="bold"
+            android:background="@android:color/transparent" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Transaction History"
+            android:textColor="@color/pos_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:gravity="center" />
+
+        <!-- placeholder to balance the back button -->
+        <View android:layout_width="80dp" android:layout_height="44dp" />
+    </LinearLayout>
+
+    <!-- ── Daily Summary ──────────────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_pos_card"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="4dp">
+
+        <TextView
+            android:id="@+id/tvSummaryCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="0 approved transactions today"
+            android:textColor="@color/pos_text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvSummaryTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="$0.00"
+            android:textColor="@color/pos_accent"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- ── Filter Chips ───────────────────────────────────────────────── -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAll"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="All"
+                android:textColor="@color/pos_text_primary"
+                android:textSize="13sp"
+                android:checkable="true"
+                android:checked="true"
+                android:layout_marginEnd="8dp"
+                app:chipBackgroundColor="@color/pos_primary_container"
+                app:chipStrokeColor="@color/pos_primary" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipToday"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Today"
+                android:textColor="@color/pos_text_primary"
+                android:textSize="13sp"
+                android:checkable="true"
+                android:layout_marginEnd="8dp"
+                app:chipBackgroundColor="@color/pos_surface_variant"
+                app:chipStrokeColor="@color/pos_divider" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipApproved"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Approved"
+                android:textColor="@color/pos_success"
+                android:textSize="13sp"
+                android:checkable="true"
+                android:layout_marginEnd="8dp"
+                app:chipBackgroundColor="@color/pos_surface_variant"
+                app:chipStrokeColor="@color/pos_success" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipDeclined"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Declined"
+                android:textColor="@color/pos_error"
+                android:textSize="13sp"
+                android:checkable="true"
+                app:chipBackgroundColor="@color/pos_surface_variant"
+                app:chipStrokeColor="@color/pos_error" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- ── Transaction List ───────────────────────────────────────────── -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTransactions"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp" />
+
+        <TextView
+            android:id="@+id/tvEmptyState"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="No transactions found"
+            android:textColor="@color/pos_text_hint"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:visibility="gone" />
+    </FrameLayout>
+
+</LinearLayout>

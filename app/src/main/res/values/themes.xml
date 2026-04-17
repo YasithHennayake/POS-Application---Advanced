@@ -1,0 +1,124 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.PosAppV2" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/pos_primary</item>
+        <item name="colorPrimaryDark">@color/pos_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/pos_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/pos_text_secondary</item>
+        <item name="colorSecondary">@color/pos_accent</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorSurface">@color/pos_surface</item>
+        <item name="colorOnSurface">@color/pos_text_primary</item>
+        <item name="colorSurfaceVariant">@color/pos_surface_variant</item>
+        <item name="android:colorBackground">@color/pos_background</item>
+        <item name="android:windowBackground">@color/pos_background</item>
+        <item name="android:statusBarColor">@color/pos_background</item>
+        <item name="android:navigationBarColor">@color/pos_background</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Theme.PosAppV2" parent="Base.Theme.PosAppV2" />
+
+    <!-- ─────────────────────────────────────────────────────────────────────
+         BASE ANCHOR STYLES
+         Android's dot-notation implicitly sets parent from the prefix:
+           Widget.PosApp.Button.Keypad → parent is Widget.PosApp.Button
+           Widget.PosApp.Button        → parent is Widget.PosApp
+           Widget.PosApp               → needs an explicit parent or none
+         These three empty bases satisfy AAPT's reference checks.
+         ───────────────────────────────────────────────────────────────────── -->
+    <style name="Widget.PosApp" parent="android:Widget" />
+    <style name="Widget.PosApp.Button" parent="Widget.PosApp" />
+    <style name="Widget.PosApp.TextView" parent="Widget.PosApp" />
+
+    <!-- ─── POS Button Styles ──────────────────────────────────────────────── -->
+
+    <!-- Numpad digit buttons (3-column grid) -->
+    <style name="Widget.PosApp.Button.Keypad">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/pos_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/bg_keypad_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_margin">3dp</item>
+    </style>
+
+    <!-- Generic full-width secondary action button -->
+    <style name="Widget.PosApp.Button.Action">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/pos_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/bg_action_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <!-- Primary CHARGE / CONFIRM button (gradient blue) -->
+    <style name="Widget.PosApp.Button.Charge">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">70dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/bg_charge_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:letterSpacing">0.1</item>
+    </style>
+
+    <!-- Transaction-type / payment-method selector pills -->
+    <style name="Widget.PosApp.Button.TypeSelector">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/pos_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/bg_type_selector_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_marginEnd">4dp</item>
+    </style>
+
+    <!-- PIN pad buttons -->
+    <style name="Widget.PosApp.Button.PinPad">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/pos_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/bg_pin_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_margin">3dp</item>
+    </style>
+
+    <!-- ─── POS TextView Styles ───────────────────────────────────────────── -->
+
+    <style name="Widget.PosApp.TextView.Amount">
+        <item name="android:textSize">48sp</item>
+        <item name="android:textColor">@color/pos_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+    </style>
+
+    <style name="Widget.PosApp.TextView.Label">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/pos_text_secondary</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <!-- ─── Card Container ────────────────────────────────────────────────── -->
+
+    <style name="Widget.PosApp.Card">
+        <item name="android:background">@drawable/bg_pos_card</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+
+</resources>
